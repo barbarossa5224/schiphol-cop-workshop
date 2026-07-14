@@ -43,6 +43,16 @@ def test_by_city_matches_the_board_entry(sample_flights):
     assert {f.number for f in matches} == {"KL1001", "KL1002"}
 
 
+def test_by_city_is_case_insensitive(sample_flights):
+    matches = by_city(sample_flights, "london")
+    assert {f.number for f in matches} == {"KL1001", "KL1002"}
+
+
+def test_by_city_matches_partial_names(sample_flights):
+    matches = by_city(sample_flights, "lond")
+    assert {f.number for f in matches} == {"KL1001", "KL1002"}
+
+
 def test_by_city_no_match_returns_empty_list(sample_flights):
     assert by_city(sample_flights, "Atlantis (ATL)") == []
 
