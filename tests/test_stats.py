@@ -35,6 +35,24 @@ def test_average_delay_is_zero_without_delays():
     assert summarize(flights).avg_delay == 0
 
 
+def test_mixed_set_buckets_and_average():
+    flights = [
+        make_flight(number="KL0001"),
+        make_flight(number="KL0002", status=Status.BOARDING),
+        make_flight(number="KL0003", delay_minutes=30, status=Status.DELAYED),
+        make_flight(number="KL0004", delay_minutes=50, status=Status.DELAYED),
+        make_flight(number="KL0005", status=Status.CANCELLED),
+    ]
+    summary = summarize(flights)
+    assert summary.total == 5
+    assert summary.delayed == 2
+    assert summary.cancelled == 1
+    assert summary.on_time == 2
+    assert summary.on_time + summary.delayed + summary.cancelled == summary.total
+    assert summary.avg_delay == 40
+    assert summary.on_time_pct == 50
+
+
 def test_on_time_count_excludes_delayed():
     flights = [
         make_flight(number="KL0001"),
